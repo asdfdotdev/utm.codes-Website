@@ -1,0 +1,38 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-canvas: var(--color-stone-100);
+  --color-surface: #ffffff;
+  --color-border-line: var(--color-stone-200);
+  --color-text-main: var(--color-stone-900);
+  --color-text-muted: var(--color-stone-500);
+  --color-accent-primary: var(--color-emerald-800);
+  --color-accent-secondary: var(--color-stone-400);
+  --font-display: var(--font-heading);
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
+  --font-mono: var(--font-mono);
+}
+
+@layer components {
+  .utmdc-nav,
+  .utmdc-nav--active {
+    @apply relative p-0 hover:after:origin-bottom-left hover:after:scale-x-100;
+  }
+
+  .utmdc-nav {
+    &::after {
+      @apply bg-accent-primary absolute bottom-[-4px] left-0 h-0.5 w-full origin-bottom-right scale-x-0 transition-transform duration-300 content-[''];
+    }
+  }
+
+  .utmdc-nav--active {
+    &::after {
+      @apply bg-accent-secondary absolute bottom-[-4px] left-0 h-0.5 w-full content-[''];
+    }
+  }
+
+  .utmdc-gradient-punch {
+    @apply bg-gradient-to-b from-lime-300 via-emerald-600 to-emerald-800 bg-clip-text font-bold text-transparent;
+  }
+}
